@@ -1,0 +1,41 @@
+.. include:: ../../Includes.txt
+
+============================
+Version 14.0.10 - 2026/11/24
+============================
+
+This security release stops the extension from replacing Symfony components of
+the TYPO3 Core with outdated copies in installations without Composer.
+
+Download
+========
+
+Download this version from the `TYPO3 extension repository <https://extensions.typo3.org/extension/auth0/>`__ or from
+`GitHub <https://github.com/Leuchtfeuer/auth0-for-typo3/releases/tag/v14.0.10>`__.
+
+Security
+========
+
+* **Bundled Symfony packages no longer shadow the TYPO3 Core:** the TER package
+  shipped ``symfony/http-foundation``, ``symfony/property-access``,
+  ``symfony/property-info`` and ``symfony/serializer`` in ``Libraries/vendor``,
+  although neither the extension nor the Auth0 SDK uses them. In installations
+  without Composer, ``ext_localconf.php`` registers this autoloader in front of
+  the Core's, so the bundled copies replaced the Core's own for the whole
+  installation. The bundled ``symfony/http-foundation`` 7.4.13 is affected by
+  CVE-2026-108082. The packages are no longer required or bundled; the Core's
+  copies are used again.
+
+Upgrade Notes
+=============
+
+* Composer-based installations were not affected by the shadowing. They no longer
+  receive these packages through this extension; a project that uses one of them
+  directly has to require it itself.
+
+All Changes
+===========
+
+This is a list of all changes in this release::
+
+    2026-11-24 [SECURITY] Remove unused Symfony packages shadowing the core [TER-542] (Commit a589bea by Oliver Heins)
