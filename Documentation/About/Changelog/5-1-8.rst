@@ -1,0 +1,46 @@
+.. include:: ../../Includes.txt
+
+==========================
+Version 5.1.8 - 2026/11/30
+==========================
+
+This security release stops the extension from replacing Symfony components of
+the TYPO3 Core with outdated copies in installations without Composer.
+
+Download
+========
+
+Download this version from the `TYPO3 extension repository <https://extensions.typo3.org/extension/auth0/>`__ or from
+`GitHub <https://github.com/Leuchtfeuer/auth0-for-typo3/releases/tag/v5.1.8>`__.
+
+Security
+========
+
+* **Bundled Symfony packages no longer shadow the TYPO3 Core:** the TER package
+  shipped ``symfony/http-foundation``, ``symfony/property-access``,
+  ``symfony/property-info`` and ``symfony/serializer`` in ``Libraries/vendor``,
+  although neither the extension nor the Auth0 SDK uses them. In installations
+  without Composer, ``ext_localconf.php`` registers this autoloader in front of
+  the Core's, so the bundled copies replaced the Core's own for the whole
+  installation. The bundled ``symfony/http-foundation`` 6.4.35 is affected by
+  CVE-2026-108082. The packages are no longer required or bundled. Where the
+  TYPO3 Core ships them, its own copies are used again.
+
+Upgrade Notes
+=============
+
+* Installations without Composer: ``symfony/serializer`` is not part of the TYPO3
+  Core and is no longer shipped with this extension. An extension that relied on
+  it being available through auth0 has to bring it along itself.
+
+* Composer-based installations were not affected by the shadowing. Of the four
+  packages, only ``symfony/serializer`` is removed on the next update; the TYPO3
+  Core requires the others itself. A project that uses ``symfony/serializer``
+  directly has to require it.
+
+All Changes
+===========
+
+This is a list of all changes in this release::
+
+    2026-11-24 [SECURITY] Remove unused Symfony packages shadowing the core [TER-542] (Commit 3c6d190 by Oliver Heins)
